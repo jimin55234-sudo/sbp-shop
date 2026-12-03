@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBP Shop - ແຟຊັ່ນງານໄທ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Lao', sans-serif;
+      background-color: #faf7f5;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #d87093, #b5486b);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 15px;
+      opacity: 0.95;
+    }
+
+    .contact-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .contact-bar a {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      transition: all 0.2s ease;
+    }
+
+    .contact-bar a:hover {
+      background: #fff;
+      color: #b5486b;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+    }
+
+    .category-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .cat-btn {
+      border: 1px solid #e2cdd4;
+      background: #fff;
+      color: #555;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: #b5486b;
+      border-color: #b5486b;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card img.main-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      background-color: #f3e5ea;
+    }
+
+    .thumb-row {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .thumb-btn {
+      border: 1px solid #ddd;
+      background: #fff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+      color: #555;
+    }
+
+    .thumb-btn.active {
+      border-color: #b5486b;
+      background: #ffe4ec;
+      color: #b5486b;
+      font-weight: 600;
+    }
+
+    .product-info {
+      padding: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe4ec;
+      color: #b5486b;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-detail {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .select-group {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .select-group select {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      background: #fff;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: #d6336c;
+      margin-bottom: 10px;
+    }
+
+    .order-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #25D366;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .order-btn:hover {
+      background-color: #1ebe5d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 13px;
+      color: #777;
+      border-top: 1px solid #eee;
+      background: #fff;
+    }
+
+    footer a {
+      color: #b5486b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SBP-Shop ຂາຍເຄື່ອງເເຟຊັ່ນງານໄທ ✨</h1>
+    <p>ແຟຊັ່ນງານໄທ ຄັດເກຣດພຣີມຽມ ພ້ອມສົ່ງທົ່ວປະເທດລາວ</p>
+    <div class="contact-bar">
+      <a href="tel:54304973">📞 ໂທ: 54304973</a>
+      <a href="https://wa.me/8562054304973" target="_blank" rel="noopener noreferrer">💬 WhatsApp ສັ່ງຊື້</a>
+      <a href="https://www.facebook.com/share/1G7oB3Lx8F/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">📘 Facebook Page</a>
+      <a href="https://www.tiktok.com/@sbp.shop0" target="_blank" rel="noopener noreferrer">🎵 TikTok @sbp.shop0</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="categoryBar" class="category-bar"></div>
+    <div id="productGrid" class="product-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2026 SBP Shop ແຟຊັ່ນງານໄທ — ໂທ / WhatsApp: <a href="tel:54304973">54304973</a></div>
+    <div style="margin-top: 6px;">
+      <a href="https://www.facebook.com/share/1G7oB3Lx8F/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a> ·
+      <a href="https://www.tiktok.com/@sbp.shop0" target="_blank" rel="noopener noreferrer">TikTok</a>
+    </div>
+  </footer>
+
+  <script>
+    const shopWhatsApp = "8562054304973";
+
+    const products = [
+      {
+        code: "TOMI",
+        category: "ເກີບ",
+        name: "ເກີບ TOMI ຜ້າກຳມະຢີ",
+        detail: "ຜ້ານຸ້ມ ໃສ່ສະບາຍ ຊົງສວຍເຂົ້າຮູບ",
+        price: "179,000 ກີບ",
+        colors: ["ຂຽວ", "ນຳ້ຕານ", "ໂກໂກ້"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273204/WhatsApp_Image_2026-12-02_at_16.59.37.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273203/WhatsApp_Image_2026-12-02_at_16.59.37_2_%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273203/WhatsApp_Image_2026-12-02_at_16.59.37_1.jpg"
+        ]
+      },
+      {
+        code: "ເເຊັມເປັນ",
+        category: "ເກີບ",
+        name: "ເກີບແຕະແຟຊັ່ນງານໄທ",
+        detail: "ພື້ນນຸ້ມ ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "169,000 ກີບ",
+        colors: ["ສີເເຊມເປັນ"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273199/image1.jpg"
+        ]
+      },
+      {
+        code: "AIRUN",
+        category: "ເກີບ",
+        name: "ເກີບແຕະແຟຊັ່ນງານໄທ",
+        detail: "ພື້ນນຸ້ມ ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "129,000 ກີບ",
+        colors: ["ໂກໂກ້ຄຮີມ", "ດຳຄີຮມ", "ນຳ້ຕານຄຮີມ", "ເທົາ"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273190/aa4b92633355da94f715b6a2e274b7d4641b760a_%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273204/WhatsApp_Image_2026-12-02_at_16.59.38.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273205/%E0%BA%B2.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273186/c1ad8b87221411867937405aeca00ce7c1e37b82.jpg"
+        ]
+      },
+      {
+        code: "AR",
+        category: "ເກີບ",
+        name: "ເກີບແຕະແຟຊັ່ນງານໄທ AR",
+        detail: "ພື້ນນຸ້ມ ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "129,000 ກີບ",
+        colors: ["ໂກໂກ້ຄຮີມ", "ດຳຄີຮມ", "ຄຣີມ", "ເງີນ", "ທະເລ"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273178/708376993_122133376623129769_8412045304788982037_n.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273177/708124348_122133376881129769_3343852350785484528_n.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273183/afdcc1b9-5774-49cd-82b2-5dd382078eee.webp",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273174/584726031_122097759189129769_6427724049665686803_n.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273174/585397634_122097759279129769_8767361786446244135_n.jpg"
+        ]
+      },
+      {
+        code: "Q",
+        category: "ເກີບ",
+        name: "ເກີບແຕະແຟຊັ່ນງານໄທ",
+        detail: "ພື້ນນຸ້ມ ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "139,000 ກີບ",
+        colors: ["ນຳ້ຕານ", "ດຳ", "ຄຣີມ", "ຂາວ", "ເງີນ"],
+        sizes: ["ເບີ 35", "ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41", "ເບີ 42", "ເບີ 43", "ເບີ 44"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273203/WhatsApp_Image_2026-12-02_at_16.59.18.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273203/WhatsApp_Image_2026-12-02_at_16.59.22.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273201/WhatsApp_Image_2026-12-02_at_16.59.19.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273201/WhatsApp_Image_2026-12-02_at_16.59.21.jpg"
+        ]
+      },
+      {
+        code: "AIRUN",
+        category: "ເກີບ",
+        name: "ເກີບແຕະແຟຊັ່ນງານໄທ",
+        detail: "ພື້ນນຸ້ມ ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "129,000 ກີບ",
+        colors: ["ໂກໂກ້ຄຮີມ", "ດຳຄີຮມ", "ນຳ້ຕານຄຮີມ", "ເທົາ"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273160/1.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273168/48faff5be129ba2df4cebe07855b704b676698f5.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273174/508b28ec2430b144c327020b243f2dda204a7a8c.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273190/ad01ca61421b54915f84e7469f3780ef807e2e77.jpg"
+        ]
+      },
+      {
+        code: "KORI",
+        category: "ເກີບ",
+        name: "ເກີບແຕະແຟຊັ່ນງານໄທ",
+        detail: "ພື້ນນຸ້ມ ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "169,000 ກີບ",
+        colors: ["ສີດຳ", "ສີຂາວ"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273202/w.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273199/s.jpg"
+        ]
+      },
+      {
+        code: "MOONER",
+        category: "ເກີບ",
+        name: "ເກີບແຕະແຟຊັ່ນງານໄທ",
+        detail: "ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "132,000 ກີບ",
+        colors: ["ສີດຳ", "ສີຂາວ", "ຂາວດຳ", "ເເດງຂາວ", "ເເດງລ້ວນ"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273172/217602f2b34333c562e01baae4afc8e2379f0f78.png",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273175/902851c5451b1e51d0928673d406182f5b860848.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273190/7219522467113062c359538406e6ec427b54fed4.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273163/58f147486519b942e667faed992d40b79e09e406.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273162/4aa906f8594732df29704c1916609e87dc0a264d.jpg"
+        ]
+      },
+      {
+        code: "KK",
+        category: "ເກີບ",
+        name: "ເກີບແຕະແຟຊັ່ນງານໄທ",
+        detail: "ພື້ນນຸ້ມ ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "139,000 ກີບ",
+        colors: ["ໂກໂກ້", "ດຳ", "ນຳ້ຕານ", "ຟ້າ", "ຂາວ"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273172/6132d9d591064fce3b32bdbddf5d3ffd94dacf4b.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273180/263cd7b52c3c2724fba7c19b326e48b6700f0130.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273167/7ae05290aabe9eb14084b445d80aa3c7e5fea7e5.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273166/301ec5c8b2bb1ccff69be5072a5baaf3663a76f2.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273157/1de6997cfe1b9ba5709ce4120fd63a1bf9cea337.jpg"
+        ]
+      },
+      {
+        code: "MLT",
+        category: "ເກີບ",
+        name: "ເກີບຂັດຊູ",
+        detail: "ພື້ນນຸ້ມ ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "119,000 ກີບ",
+        colors: ["ຂາວ", "ຄຮີມ", "ບົວ"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273169/5956ff131e37081f9630157455baec5b7e97727a.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273171/19950c520cebdf1708852ee852337c0088926103.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273178/4471874240a5abe1a2f61702f80d7238057c9057.jpg"
+        ]
+      },
+      {
+        code: "FALISAR",
+        category: "ເກີບ",
+        name: "ຊົງບັດທ້ອນ",
+        detail: "ນ້ຳໜັກເບົາ ໃສ່ເດີນສະບາຍ",
+        price: "169,000 ກີບ",
+        colors: ["ຄຮີມ", "ນຳ້ຕານ", "ນຳ້ຕານເຂັ້ມ"],
+        sizes: ["ເບີ 36", "ເບີ 37", "ເບີ 38", "ເບີ 39", "ເບີ 40", "ເບີ 41"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273167/381bfc0eb23bc2adf51f52d4ad676bb847d712b4.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273175/646341742_122236155518124818_7319121904631282945_n.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273179/645272153_122236155590124818_6744105078389493516_n.jpg"
+        ]
+      },
+      {
+        code: "TH-02",
+        category: "ເສື້ອແຟຊັ່ນ",
+        name: "ເສື້ອຄຣອບແຂນສັ້ນ ລາຍງານໄທ",
+        detail: "ຜ້າຄຸນນະພາບດີ ບໍ່ຫົດ ໃສ່ງ່າຍທຸກໂອກາດ",
+        price: "129,000 ກີບ",
+        colors: ["ຂາວ", "ນ້ຳຕານ", "ຟ້າອ່ອນ"],
+        sizes: ["S", "M", "L"],
+        images: []
+      },
+      {
+        code: "YSL",
+        category: "ກະເປົ໋າ",
+        name: "ກະເປົ໋າສະພາຍມິນິມໍ",
+        detail: "ຈຸຂອງໄດ້ຄົບ ຖ່າຍຮູບສວຍທຸກມຸມ",
+        price: "180,000 ກີບ",
+        colors: ["ດຳ", "ຂາວ", "ບົວ"],
+        sizes: ["ຂະໜາດມາດຕະຖານ sizes 24cm"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273197/eb8afad79b701e6426a26f5f7c325bb8a74fc3f2.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273172/4241a05a3c7d02c99cc29401d48fce42c086dc5e.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273072/0d2b5c27f46e9a4ee933bbbdebd688078514442a.jpg"
+        ]
+      },
+      {
+        code: "ກະເປົາ C",
+        category: "ກະເປົ໋າ",
+        name: "ກະເປົ໋າສະພາຍຂ້າງ ມິນິມໍ",
+        detail: "ຈຸຂອງໄດ້ຫລາຍ ຖ່າຍຮູບສວຍທຸກມຸມ",
+        price: "99,000 ກີບ",
+        colors: ["ບົວອ່ອນ", "ຂຽວອ່ອນ", "ຄຮີມ"],
+        sizes: ["ຂະໜາດມາດຕະຖານ sizes 30cm"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273164/99dfcdc252f49dc33c5764969aca422ee4d5717d.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273166/42a27ce5a76c420925b81e12d48e368f7f5d9816.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273199/d1dd6f9442756f4f24d915399147ad9efadfde7f.jpg"
+        ]
+      },
+      {
+        code: "ກະເປົາ B",
+        category: "ກະເປົ໋າ",
+        name: "ກະເປົ໋າສະພາຍຂ້າງ ມິນິມໍ",
+        detail: "ຈຸຂອງໄດ້ຫລາຍ ຖ່າຍຮູບສວຍທຸກມຸມ",
+        price: "149,000 ກີບ",
+        colors: ["ຊົມພູ", "ນຳ້ຕານ", "ດຳ", "ຂາວ"],
+        sizes: ["ຂະໜາດມາດຕະຖານ sizes 30cm"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273164/116a53b280226a6740360e5e882d586aa9778903.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273161/38b5ce107402e2ceeb9aaacad2e0a38d45151fba.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273193/c3476568a03daacc7dabaafd1e30694d796c552c.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273156/5be3d36e443e1194122565282e979950e2d86ec7.jpg"
+        ]
+      },
+      {
+        code: "ກະເປົາ ຫນັງ",
+        category: "ກະເປົ໋າ",
+        name: "ກະເປົ໋າສະພາຍຂ້າງ ມິນິມໍ",
+        detail: "ຈຸຂອງໄດ້ຫລາຍ ຖ່າຍຮູບສວຍທຸກມຸມ",
+        price: "119,000 ກີບ",
+        colors: ["ດຳ", "ນຳ້ຕານ", "ຄຮີມ"],
+        sizes: ["ຂະໜາດມາດຕະຖານ sizes 30cm"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273177/761370253_122252342354124818_216336329514134172_n.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273177/764807233_122252342288124818_1053839791543721246_n.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273178/767300922_122252343098124818_7551700793588974273_n.jpg"
+        ]
+      },
+      {
+        code: "ກະເປົາຫນັງ AA",
+        category: "ກະເປົ໋າ",
+        name: "ກະເປົ໋າສະພາຍຂ້າງ ມິນິມໍ",
+        detail: "ຈຸຂອງໄດ້ຫລາຍ ຖ່າຍຮູບສວຍທຸກມຸມ",
+        price: "139,000 ກີບ",
+        colors: ["ດຳ", "ນຳ້ຕານ", "ຄຮີມ", "ບົວ"],
+        sizes: ["ຂະໜາດມາດຕະຖານ sizes 30cm"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273168/710f72c02572cd50e79e6b869f03f779607b606a.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273188/c1bb5fad761df46442273f968131ffc07c14637b.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273199/dca7538cd6453c4862332dc37e10bd135b700c08.jpg",
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273193/d6224ad5f36f1e4dc7220a645e129d01d04e06ed.jpg"
+        ]
+      },
+      {
+        code: "ກະເປົາຫນັງ ZZ",
+        category: "ກະເປົ໋າ",
+        name: "ກະເປົ໋າສະພາຍຂ້າງ ມິນິມໍ",
+        detail: "ຈຸຂອງໄດ້ຫລາຍ ຖ່າຍຮູບສວຍທຸກມຸມ",
+        price: "139,000 ກີບ",
+        colors: ["ຄຮີມ"],
+        sizes: ["ຂະໜາດມາດຕະຖານ sizes 25cm"],
+        images: [
+          "https://res.cloudinary.com/cewz7lrf/image/upload/v1796273160/5a360fde7212e038c0f6794dedd0338afee91646.jpg"
+        ]
+      }
+    ];
+
+    let activeCategory = "ທັງໝົດ";
+
+    function createFallbackImg(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="533" viewBox="0 0 400 533"><rect width="400" height="533" fill="#f3e5ea"/><text x="50%" y="47%" dominant-baseline="middle" text-anchor="middle" fill="#b5486b" font-family="sans-serif" font-size="24" font-weight="bold">${label}</text><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#777" font-family="sans-serif" font-size="14">ລໍຖ້າເພີ່ມຮູບສິນຄ້າ</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function getOrderLink(index) {
+      const item = products[index];
+      const colorEl = document.getElementById("color-" + index);
+      const sizeEl = document.getElementById("size-" + index);
+      const colorText = colorEl ? " ສີ: " + colorEl.value : "";
+      const sizeText = sizeEl ? " ໄຊສ໌: " + sizeEl.value : "";
+      const message = encodeURIComponent(
+        "ສະບາຍດີ SBP Shop ສົນໃຈສັ່ງຊື້: " + item.name + " (" + item.code + ")" + colorText + sizeText + " ລາຄາ " + item.price
+      );
+      return "https://wa.me/" + shopWhatsApp + "?text=" + message;
+    }
+
+    function changePhoto(index, imgIdx, btnEl) {
+      const item = products[index];
+      const mainImg = document.getElementById("main-img-" + index);
+      if (mainImg && item.images[imgIdx]) {
+        mainImg.src = item.images[imgIdx];
+      }
+
+      const card = btnEl.closest(".product-card");
+      card.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    function updateOrderBtn(index) {
+      const btn = document.getElementById("order-btn-" + index);
+      if (btn) btn.href = getOrderLink(index);
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      const categories = ["ທັງໝົດ", ...new Set(products.map(p => p.category))];
+      bar.innerHTML = categories.map(cat => `
+        <button type="button" class="cat-btn ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const indexedList = products
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => activeCategory === "ທັງໝົດ" || item.category === activeCategory);
+
+      grid.innerHTML = indexedList.map(({ item, idx }) => {
+        const fallback = createFallbackImg(item.code);
+        const firstImg = item.images && item.images.length ? item.images[0] : fallback;
+
+        const thumbsHtml = item.images && item.images.length > 1
+          ? `<div class="thumb-row">
+              ${item.images.map((_, i) =>
+                `<button type="button" class="thumb-btn ${i === 0 ? "active" : ""}" onclick="changePhoto(${idx}, ${i}, this)">ຮູບ ${i + 1}</button>`
+              ).join("")}
+            </div>`
+          : "";
+
+        const colorSelect = item.colors && item.colors.length
+          ? `<select id="color-${idx}" onchange="updateOrderBtn(${idx})">
+              ${item.colors.map(c => `<option value="${c}">${c}</option>`).join("")}
+            </select>`
+          : "";
+
+        const sizeSelect = item.sizes && item.sizes.length
+          ? `<select id="size-${idx}" onchange="updateOrderBtn(${idx})">
+              ${item.sizes.map(s => `<option value="${s}">${s}</option>`).join("")}
+            </select>`
+          : "";
+
+        const selectGroup = (colorSelect || sizeSelect)
+          ? `<div class="select-group">${colorSelect}${sizeSelect}</div>`
+          : "";
+
+        return `
+          <div class="product-card">
+            <div>
+              <img id="main-img-${idx}" class="main-img" src="${firstImg}" alt="${item.name}" data-fallback="${fallback}" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}">
+              ${thumbsHtml}
+              <div class="product-info">
+                <span class="badge">${item.code} · ${item.category}</span>
+                <div class="product-title">${item.name}</div>
+                <div class="product-detail">${item.detail}</div>
+                ${selectGroup}
+              </div>
+            </div>
+            <div class="product-info" style="padding-top:0;">
+              <div class="product-price">${item.price}</div>
+              <a id="order-btn-${idx}" href="${getOrderLink(idx)}" target="_blank" rel="noopener noreferrer" class="order-btn">ສັ່ງຊື້ຜ່ານ WhatsApp</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderCategories();
+    renderProducts();
+  </script>
+
+</body>
+</html>
